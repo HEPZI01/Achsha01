@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Journey & Career Goals — Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --fw-bold:700; --fw-medium:500;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg),#071026 120%); color:#e6eef8; -webkit-font-smoothing:antialiased; padding:28px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .container{max-width:1100px; width:100%;}
+
+    header{
+      display:flex; gap:18px; align-items:center; margin-bottom:22px;
+    }
+    .avatar{width:84px; height:84px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#3b82f6); display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:white;box-shadow:0 6px 30px rgba(2,6,23,0.7)}
+    .title h1{margin:0;font-size:20px}
+    .title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .grid{display:grid; grid-template-columns: 1fr 380px; gap:20px}
+    @media (max-width:930px){.grid{grid-template-columns:1fr} .right{order:2}}
+
+    /* main card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:var(--radius); box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+
+    .about{line-height:1.6; color:#dfe9f8}
+    .pill{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted);}
+
+    /* timeline */
+    .timeline{margin-top:14px}
+    .timeline-item{display:flex; gap:12px; padding:12px; border-radius:12px; background:transparent; transition:background .18s}
+    .timeline-item:hover{background:rgba(255,255,255,0.02)}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px;flex:0 0 12px}
+    .ti-content{flex:1}
+    .ti-year{font-size:13px;color:var(--muted)}
+    .ti-title{margin:4px 0;font-weight:600}
+    .ti-desc{margin:0;color:#cfe2ff;font-size:14px}
+
+    /* skills */
+    .skill{margin:10px 0}
+    .skill h4{margin:0;font-size:13px;color:var(--muted)}
+    .bar{height:10px;background:rgba(255,255,255,0.06);border-radius:999px;margin-top:8px;overflow:hidden}
+    .bar > i{display:block;height:100%;width:0%; background:linear-gradient(90deg,var(--accent),#06b6d4); border-radius:999px; transition:width 1s ease}
+    .skills-list{margin-top:12px}
+
+    /* roadmap */
+    .roadmap{display:flex; flex-direction:column; gap:10px}
+    .goal{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); padding:12px;border-radius:10px}
+    .goal h5{margin:0 0 6px}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* right column */
+    .right{display:flex;flex-direction:column;gap:18px}
+    .card.small{padding:14px}
+    .links a{display:block;color:#e6eef8;text-decoration:none;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:8px}
+
+    /* footer */
+    footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* interactive helpers */
+    .toggle-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">HJ</div>
+      <div class="title">
+        <h1>Personal Journey & Career Goals</h1>
+        <p>Portfolio — concise, trackable, and practical roadmap</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <section class="about">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="pill">CS Student • Aspiring Full‑Stack Dev</div>
+              <h2 style="margin:12px 0 6px">Quick snapshot</h2>
+            </div>
+            <button class="toggle-btn" id="downloadResume">Export / Print</button>
+          </div>
+          <p style="margin-top:12px">I started curious and a little lost. Over the past 3 years I focused on practical projects, learned core CS fundamentals, and built small applications to solve real problems. This portfolio maps the path: what I learned, how I validated it, and how I’ll keep leveling up.</p>
+
+          <div class="timeline">
+            <h3 style="margin:12px 0">Milestones</h3>
+
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <div class="ti-content">
+                <div class="ti-year">2022 — 2023</div>
+                <div class="ti-title">Foundations & First Projects</div>
+                <p class="ti-desc">Learned data structures & algorithms basics. Built small utilities and an attendance app during college projects.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <div class="ti-content">
+                <div class="ti-year">2023 — 2024</div>
+                <div class="ti-title">Internship & Real-World Exposure</div>
+                <p class="ti-desc">Interned at a small startup — contributed to frontend features and CI setup, gained teamwork and version control habits.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="dot"></div>
+              <div class="ti-content">
+                <div class="ti-year">2024 — Present</div>
+                <div class="ti-title">Focused Learning & Portfolio Growth</div>
+                <p class="ti-desc">Working on full-stack projects, preparing for TNPSC & campus placements, and documenting progress in this portfolio.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <section style="margin-top:18px">
+            <h3>Skills</h3>
+            <div class="skills-list">
+              <div class="skill">
+                <h4>HTML & CSS — <span style="color:var(--muted);font-weight:500">Confident</span></h4>
+                <div class="bar" data-value="88"><i></i></div>
+              </div>
+              <div class="skill">
+                <h4>JavaScript & DOM — <span style="color:var(--muted);font-weight:500">Proficient</span></h4>
+                <div class="bar" data-value="76"><i></i></div>
+              </div>
+              <div class="skill">
+                <h4>React / Frontend Frameworks — <span style="color:var(--muted);font-weight:500">Learning</span></h4>
+                <div class="bar" data-value="62"><i></i></div>
+              </div>
+              <div class="skill">
+                <h4>Data Structures & Algorithms — <span style="color:var(--muted);font-weight:500">Improving</span></h4>
+                <div class="bar" data-value="70"><i></i></div>
+              </div>
+            </div>
+          </section>
+
+          <section style="margin-top:18px">
+            <h3>Projects (highlights)</h3>
+            <ul style="margin:8px 0 0 18px;color:#cfe2ff">
+              <li>Smart Motion-based Light & Security — hardware + web dashboard (college project)</li>
+              <li>Attendance Management App — CRUD, local storage, responsive UI</li>
+              <li>Mini e‑commerce UI — product grid, filtering, and cart</li>
+            </ul>
+          </section>
+
+        </section>
+
+        <section style="margin-top:18px">
+          <h3>Career Roadmap</h3>
+          <div class="roadmap">
+            <div class="goal">
+              <h5>Short-term (0–6 months)</h5>
+              <div class="meta">Focus: polish interview fundamentals, complete 2 practical projects, contribute to open-source issues.</div>
+            </div>
+            <div class="goal">
+              <h5>Mid-term (6–18 months)</h5>
+              <div class="meta">Secure an internship/entry-level role, work on scalable code, learn React deeply and backend basics (Node/Express).</div>
+            </div>
+            <div class="goal">
+              <h5>Long-term (2–4 years)</h5>
+              <div class="meta">Become a reliable full-stack engineer, lead a small feature team, and mentor juniors.</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="right">
+        <div class="card small">
+          <h4 style="margin:0 0 8px">Contact & Links</h4>
+          <div class="links">
+            <a href="#" id="linkedin">LinkedIn — /your-handle</a>
+            <a href="#" id="github">GitHub — /your-username</a>
+            <a href="#" id="email">Email — you@example.com</a>
+          </div>
+        </div>
+
+        <div class="card small">
+          <h4 style="margin:0 0 8px">Certifications & Badges</h4>
+          <p style="color:var(--muted);margin:0">TNSDC, Online course completions (mention platform and course names here)</p>
+        </div>
+
+        <div class="card small">
+          <h4 style="margin:0 0 8px">Quick Actions</h4>
+          <button class="toggle-btn" id="toggleTimeline">Toggle Timeline</button>
+          <button class="toggle-btn" id="animateSkills">Animate Skills</button>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      Built with intent — small steps, long game.
+    </footer>
+  </div>
+
+  <script>
+    // simple interactive behaviours
+    const bars = document.querySelectorAll('.bar');
+    function animateBars(){
+      bars.forEach(bar => {
+        const val = bar.getAttribute('data-value') || 60;
+        const inner = bar.querySelector('i');
+        inner.style.width = (parseInt(val)) + '%';
+      });
+    }
+    // animate once on load
+    window.addEventListener('load', ()=>{
+      animateBars();
+    });
+
+    document.getElementById('animateSkills').addEventListener('click', ()=>{
+      // reset then animate
+      bars.forEach(b=> b.querySelector('i').style.width = '4%');
+      setTimeout(animateBars,120);
+    });
+
+    document.getElementById('toggleTimeline').addEventListener('click', ()=>{
+      document.querySelectorAll('.timeline-item').forEach(it => {
+        it.style.display = (it.style.display === 'none') ? 'flex' : 'none';
+      });
+    });
+
+    // export / print (simple)
+    document.getElementById('downloadResume').addEventListener('click', ()=>{
+      window.print();
+    });
+
+    // small convenient placeholders (replace with your real links)
+    document.getElementById('linkedin').addEventListener('click', e=>{ e.preventDefault(); alert('Replace this placeholder with your LinkedIn URL');});
+    document.getElementById('github').addEventListener('click', e=>{ e.preventDefault(); alert('Replace this placeholder with your GitHub URL');});
+    document.getElementById('email').addEventListener('click', e=>{ e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText('you@example.com'); alert('Email copied to clipboard');});
+  </script>
+</body>
+</html>
